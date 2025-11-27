@@ -29,14 +29,15 @@ export default function AdditionGame({ currentUser, userScore = 0, onScoreDelta 
     setTries((t) => t + 1)
     if (n === correct) {
       setFeedback("correct")
-      // +1 bod
       if (typeof onScoreDelta === "function") onScoreDelta(1)
+      // leave a bit of time for animation, then next problem
       setTimeout(() => setProblem(randomProblem()), 900)
     } else {
       setFeedback("wrong")
-      // -1 bod
       if (typeof onScoreDelta === "function") onScoreDelta(-1)
-      setTimeout(() => setLocked(false), 900)
+      // allow retry after short animation
+      setTimeout(() => setLocked(false), 700)
+      setTimeout(() => setFeedback(""), 700)
     }
   }
 
@@ -47,46 +48,56 @@ export default function AdditionGame({ currentUser, userScore = 0, onScoreDelta 
   function revealAnswer() {
     setShowAnswer(true)
     setLocked(true)
+    setFeedback("") // show neutral reveal
   }
 
   const correctAnswer = problem.a + problem.b
+  const animClass = feedback === "correct" ? "animate-correct" : feedback === "wrong" ? "animate-wrong" : ""
 
   return (
     <section className="game">
-      <div className="score-row">
-        <div className="score">Skóre ({currentUser}): {userScore} / Pokusy: {tries}</div>
+      <div className="score-row spaced-score">
+        <div className="score">Skóre ({currentUser || "—"}): {userScore} / Pokusy: {tries}</div>
         <div className="controls">
           <button className="btn small" onClick={nextProblem}>Nový příklad</button>
           <button className="btn small" onClick={revealAnswer}>Ukázat odpověď</button>
         </div>
       </div>
 
-      <div className="problem-card" aria-live="polite">
-        <div className="term">{problem.a}</div>
-        <div className="operator">+</div>
-        <div className="term">{problem.b}</div>
-        <div className="operator">=</div>
-        <div className="answer-box">{feedback === "correct" ? "✅" : feedback === "wrong" ? "❌" : "?"}</div>
+      <div className={`problem-card ${animClass}`} aria-live="polite">
+        <div className="term-inline">
+          <div className="term large-term" aria-hidden>{problem.a}</div>
+          <div className="operator large-op">+</div>
+          <div className="term large-term" aria-hidden>{problem.b}</div>
+          <div className="operator large-op">=</div>
+          <div
+            className={`answer-box large-answer ${feedback === "correct" ? "ok" : feedback === "wrong" ? "bad" : ""}`}
+            aria-live="polite"
+          >
+            {feedback === "correct" ? "✅" : feedback === "wrong" ? "❌" : (showAnswer ? correctAnswer : "?")}
+          </div>
+        </div>
       </div>
 
-      <div className="options">
-        {ANSWER_OPTIONS.map((n) => (
-          <button
-            key={n}
-            className={`num-btn ${showAnswer && n === correctAnswer ? "highlight" : ""}`}
-            onClick={() => handleChoose(n)}
-            disabled={locked && !(showAnswer && n === correctAnswer)}
-            aria-label={`Volba ${n}`}
-          >
-            {n}
-          </button>
-        ))}
+      <div className="options options-large">
+        {ANSWER_OPTIONS.map((n) => {
+          const isCorrect = showAnswer && n === correctAnswer
+          return (
+            <button
+              key={n}
+              className={`num-btn large ${isCorrect ? "highlight" : ""} ${feedback === "correct" && n === correctAnswer ? "just-correct" : ""}`}
+              onClick={() => handleChoose(n)}
+              disabled={locked && !(showAnswer && n === correctAnswer)}
+              aria-label={`Volba ${n}`}
+            >
+              {n}
+            </button>
+          )
+        })}
       </div>
 
       {showAnswer && (
-        <div className="reveal">
-          Správně: <strong>{correctAnswer}</strong>
-        </div>
+        <div className="reveal">Správně: <strong>{correctAnswer}</strong></div>
       )}
 
       <div className="hint">Tip: Sčítej od většího čísla, nebo si pomoz prsty ✋</div>
