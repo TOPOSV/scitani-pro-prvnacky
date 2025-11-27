@@ -2,108 +2,213 @@ import React, { useEffect, useState } from "react"
 import AdditionGame from "./components/AdditionGame"
 import Login from "./components/Login"
 import Leaderboard from "./components/Leaderboard"
+import MainMenu from "./components/MainMenu"
 import "./index.css"
 
-const STORAGE_USERS = "scitani_users"
-const STORAGE_CURRENT = "scitani_current_user"
+const STORAGE_TEAMS = "scitani_teams"
+const STORAGE_CURRENT_TEAM = "scitani_current_team"
+const STORAGE_CURRENT_USER = "scitani_current_user"
 
-function loadUsers() {
+function loadTeams() {
   try {
-    const raw = localStorage.getItem(STORAGE_USERS)
+    const raw = localStorage.getItem(STORAGE_TEAMS)
     return raw ? JSON.parse(raw) : {}
   } catch {
     return {}
   }
 }
 
-function saveUsers(users) {
-  localStorage.setItem(STORAGE_USERS, JSON.stringify(users))
+function saveTeams(teams) {
+  localStorage.setItem(STORAGE_TEAMS, JSON.stringify(teams))
 }
 
 export default function App() {
-  const [users, setUsers] = useState(() => loadUsers())
-  const [currentUser, setCurrentUser] = useState(() => {
-    return localStorage.getItem(STORAGE_CURRENT) || ""
-  })
+  const [teams, setTeams] = useState(() => loadTeams())
+  const [currentTeam, setCurrentTeam] = useState(() => localStorage.getItem(STORAGE_CURRENT_TEAM) || "")
+  const [currentUser, setCurrentUser] = useState(() => localStorage.getItem(STORAGE_CURRENT_USER) || "")
+
+  // navigation
+  const [subject, setSubject] = useState(null)
+  const [activity, setActivity] = useState(null)
 
   useEffect(() => {
-    saveUsers(users)
-  }, [users])
+    saveTeams(teams)
+  }, [teams])
 
   useEffect(() => {
-    if (currentUser) localStorage.setItem(STORAGE_CURRENT, currentUser)
-    else localStorage.removeItem(STORAGE_CURRENT)
+    if (currentTeam) localStorage.setItem(STORAGE_CURRENT_TEAM, currentTeam)
+    else localStorage.removeItem(STORAGE_CURRENT_TEAM)
+  }, [currentTeam])
+
+  useEffect(() => {
+    if (currentUser) localStorage.setItem(STORAGE_CURRENT_USER, currentUser)
+    else localStorage.removeItem(STORAGE_CURRENT_USER)
   }, [currentUser])
 
-  function handleLogin(username) {
-    const clean = username.trim()
-    setUsers((u) => {
-      const copy = { ...u }
-      if (!(clean in copy)) copy[clean] = 0
-      return copy
-    })
-    setCurrentUser(clean)
+  // Team management
+  function handleCreateTeam(teamName, password) {
+    const name = teamName.trim()
+    if (!name) return { ok: false, message: "Zadej název týmu." }
+    if (teams[name]) return { ok: false, message: "Tým již existuje." }
+    const copy = { ...teams }
+    copy[name] = { password: password || "", members: {} }
+    setTeams(copy)
+    setCurrentTeam(name)
+    return { ok: true }
   }
 
-  function handleLogout() {
+  function handleTeamLogin(teamName, password) {
+    const team = teams[teamName]
+    if (!team) return { ok: false, message: "Tým neexistuje." }
+    if ((team.password || "") !== (password || "")) return { ok: false, message: "Špatné heslo." }
+    setCurrentTeam(teamName)
+    return { ok: true }
+  }
+
+  function handleTeamLogout() {
+    setCurrentTeam("")
     setCurrentUser("")
   }
 
+  // Student login within a team
+  function handleStudentLogin(username) {
+    if (!currentTeam) return { ok: false, message: "Přihlas se nejdřív do týmu." }
+    const clean = username.trim()
+    if (!clean) return { ok: false, message: "Zadej jméno žáka." }
+    setTeams((t) => {
+      const copy = { ...t }
+      if (!copy[currentTeam]) copy[currentTeam] = { password: "", members: {} }
+      if (!(clean in copy[currentTeam].members)) copy[currentTeam].members[clean] = 0
+      return copy
+    })
+    setCurrentUser(clean)
+    return { ok: true }
+  }
+
+  function handleStudentLogout() {
+    setCurrentUser("")
+  }
+
+  // Score updates per team/member
   function handleScoreDelta(delta) {
-    if (!currentUser) return
-    setUsers((u) => {
-      const copy = { ...u }
-      if (!(currentUser in copy)) copy[currentUser] = 0
-      copy[currentUser] = copy[currentUser] + delta
+    if (!currentTeam || !currentUser) return
+    setTeams((t) => {
+      const copy = { ...t }
+      if (!copy[currentTeam]) copy[currentTeam] = { password: "", members: {} }
+      if (!(currentUser in copy[currentTeam].members)) copy[currentTeam].members[currentUser] = 0
+      copy[currentTeam].members[currentUser] = copy[currentTeam].members[currentUser] + delta
+      // don't allow negative scores below 0 (optional)
+      if (copy[currentTeam].members[currentUser] < 0) copy[currentTeam].members[currentUser] = 0
       return copy
     })
   }
 
   function handleResetScore(username) {
-    setUsers((u) => {
-      const copy = { ...u }
-      copy[username] = 0
+    if (!currentTeam) return
+    setTeams((t) => {
+      const copy = { ...t }
+      if (copy[currentTeam] && copy[currentTeam].members && username in copy[currentTeam].members) {
+        copy[currentTeam].members[username] = 0
+      }
       return copy
     })
   }
+
+  function handleDeleteTeam(teamName) {
+    const copy = { ...teams }
+    delete copy[teamName]
+    setTeams(copy)
+    if (currentTeam === teamName) {
+      setCurrentTeam("")
+      setCurrentUser("")
+    }
+  }
+
+  function handleSelectMenu(selSubject, selActivity = null) {
+    setSubject(selSubject)
+    setActivity(selActivity)
+  }
+
+  function handleBackToMenu() {
+    setActivity(null)
+    setSubject(null)
+  }
+
+  const currentScore =
+    currentTeam && currentUser && teams[currentTeam] && teams[currentTeam].members
+      ? teams[currentTeam].members[currentUser] ?? 0
+      : 0
 
   return (
     <div className="app">
       <header>
         <h1>🧮 Sčítání pro prvňáčky</h1>
-        <p className="subtitle">Vyber správnou odpověď — jednoduché a zábavné.</p>
+        <p className="subtitle">Vyber předmět, přihlas se do týmu a přihlaš žáka.</p>
       </header>
 
-      <main>
-        {!currentUser ? (
-          <Login onLogin={handleLogin} />
-        ) : (
-          <>
-            <div className="top-row">
-              <div className="welcome">
-                Přihlášen: <strong>{currentUser}</strong>
-              </div>
-              <div className="controls">
-                <button className="btn small" onClick={() => handleLogout()}>
-                  Odhlásit
-                </button>
-              </div>
+      <main className="main-grid">
+        <aside>
+          <Login
+            teams={teams}
+            currentTeam={currentTeam}
+            currentUser={currentUser}
+            onCreateTeam={handleCreateTeam}
+            onTeamLogin={handleTeamLogin}
+            onTeamLogout={handleTeamLogout}
+            onStudentLogin={handleStudentLogin}
+            onStudentLogout={handleStudentLogout}
+          />
+
+          <div style={{ marginTop: 12 }}>
+            <div className="welcome-compact">
+              Tým: <strong>{currentTeam || "—"}</strong>
             </div>
+            <div className="welcome-compact" style={{ marginTop: 6 }}>
+              Žák: <strong>{currentUser || "—"}</strong>
+            </div>
+          </div>
 
-            <AdditionGame
-              currentUser={currentUser}
-              userScore={users[currentUser] ?? 0}
-              onScoreDelta={handleScoreDelta}
-            />
+          <Leaderboard
+            teams={teams}
+            currentTeam={currentTeam}
+            onResetUser={handleResetScore}
+            onDeleteTeam={handleDeleteTeam}
+          />
+        </aside>
 
-            <Leaderboard
-              users={users}
-              currentUser={currentUser}
-              onResetUser={handleResetScore}
-              onLogout={handleLogout}
-            />
-          </>
-        )}
+        <section>
+          {!subject ? (
+            <MainMenu onSelect={handleSelectMenu} />
+          ) : (
+            <>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+                <div>
+                  <strong>{subject}</strong>
+                  {activity ? ` › ${activity}` : null}
+                </div>
+                <div>
+                  <button className="btn small" onClick={handleBackToMenu}>
+                    ← Zpět na výběr
+                  </button>
+                </div>
+              </div>
+
+              {subject === "MATEMATIKA" && activity === "SČÍTÁNÍ" && (
+                <AdditionGame
+                  currentUser={currentUser}
+                  userScore={currentScore}
+                  onScoreDelta={handleScoreDelta}
+                />
+              )}
+
+              {subject === "MATEMATIKA" && !activity && (
+                <div className="placeholder">Vyber aktivitu v rámci MATEMATIKA (např. Sčítání).</div>
+              )}
+
+              {subject === "ČEŠTINA" && <div className="placeholder">Sekce ČEŠTINA ještě není hotová — brzy přibude obsah.</div>}
+            </>
+          )}
+        </section>
       </main>
 
       <footer className="site-footer">
