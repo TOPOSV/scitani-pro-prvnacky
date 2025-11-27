@@ -31,6 +31,9 @@ export default function App() {
   const [subject, setSubject] = useState(null)
   const [activity, setActivity] = useState(null)
 
+  // full-page navigation: null = normal app, "login" = login page, "leaderboard" = leaderboard page
+  const [page, setPage] = useState(null)
+
   useEffect(() => {
     saveTeams(teams)
   }, [teams])
@@ -126,11 +129,13 @@ export default function App() {
   function handleSelectMenu(selSubject, selActivity = null) {
     setSubject(selSubject)
     setActivity(selActivity)
+    setPage(null) // go back to app view if selecting menu
   }
 
   function handleBackToMenu() {
     setActivity(null)
     setSubject(null)
+    setPage(null)
   }
 
   const currentScore =
@@ -146,74 +151,103 @@ export default function App() {
           <p className="subtitle">Vyber předmět, přihlas se do týmu a přihlaš žáka.</p>
         </div>
 
-        {/* compact login moved into header */}
-        <div className="header-login-wrap">
-          <Login
-            teams={teams}
-            currentTeam={currentTeam}
-            currentUser={currentUser}
-            onCreateTeam={handleCreateTeam}
-            onTeamLogin={handleTeamLogin}
-            onTeamLogout={handleTeamLogout}
-            onStudentLogin={handleStudentLogin}
-            onStudentLogout={handleStudentLogout}
-            inHeader
-          />
-        </div>
+        <nav className="header-links" aria-label="Hlavní odkazy">
+          <button className="header-link" onClick={() => setPage("login")}>Přihlášení</button>
+          <button className="header-link" onClick={() => setPage("leaderboard")}>Žebříček</button>
+        </nav>
       </header>
 
-      <main className="main-grid">
-        <aside>
-          <div style={{ marginTop: 6 }}>
-            <div className="welcome-compact">
-              Tým: <strong>{currentTeam || "—"}</strong>
+      <main>
+        {page === "login" ? (
+          <div className="page-shell">
+            <div className="page-header">
+              <button className="btn small" onClick={() => setPage(null)}>← Zpět</button>
+              <h2>Přihlášení / Správa týmů</h2>
             </div>
-            <div className="welcome-compact" style={{ marginTop: 6 }}>
-              Žák: <strong>{currentUser || "—"}</strong>
+            <div className="page-content">
+              <Login
+                teams={teams}
+                currentTeam={currentTeam}
+                currentUser={currentUser}
+                onCreateTeam={handleCreateTeam}
+                onTeamLogin={handleTeamLogin}
+                onTeamLogout={handleTeamLogout}
+                onStudentLogin={handleStudentLogin}
+                onStudentLogout={handleStudentLogout}
+              />
             </div>
           </div>
-
-          <Leaderboard
-            teams={teams}
-            currentTeam={currentTeam}
-            onResetUser={handleResetScore}
-            onDeleteTeam={handleDeleteTeam}
-          />
-        </aside>
-
-        <section>
-          {!subject ? (
-            <MainMenu onSelect={handleSelectMenu} />
-          ) : (
-            <>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-                <div>
-                  <strong>{subject}</strong>
-                  {activity ? ` › ${activity}` : null}
+        ) : page === "leaderboard" ? (
+          <div className="page-shell">
+            <div className="page-header">
+              <button className="btn small" onClick={() => setPage(null)}>← Zpět</button>
+              <h2>Žebříček týmů / třídy</h2>
+            </div>
+            <div className="page-content">
+              <Leaderboard
+                teams={teams}
+                currentTeam={currentTeam}
+                onResetUser={handleResetScore}
+                onDeleteTeam={handleDeleteTeam}
+              />
+            </div>
+          </div>
+        ) : (
+          // normal app layout
+          <div className="main-grid">
+            <aside>
+              <div style={{ marginTop: 6 }}>
+                <div className="welcome-compact">
+                  Tým: <strong>{currentTeam || "—"}</strong>
                 </div>
-                <div>
-                  <button className="btn small" onClick={handleBackToMenu}>
-                    ← Zpět na výběr
-                  </button>
+                <div className="welcome-compact" style={{ marginTop: 6 }}>
+                  Žák: <strong>{currentUser || "—"}</strong>
                 </div>
               </div>
 
-              {subject === "MATEMATIKA" && activity === "SČÍTÁNÍ" && (
-                <AdditionGame
-                  currentUser={currentUser}
-                  userScore={currentScore}
-                  onScoreDelta={handleScoreDelta}
-                />
-              )}
+              <Leaderboard
+                teams={teams}
+                currentTeam={currentTeam}
+                onResetUser={handleResetScore}
+                onDeleteTeam={handleDeleteTeam}
+              />
+            </aside>
 
-              {subject === "MATEMATIKA" && !activity && (
-                <div className="placeholder">Vyber aktivitu v rámci MATEMATIKA (např. Sčítání).</div>
-              )}
+            <section>
+              {!subject ? (
+                <MainMenu onSelect={handleSelectMenu} />
+              ) : (
+                <>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+                    <div>
+                      <strong>{subject}</strong>
+                      {activity ? ` › ${activity}` : null}
+                    </div>
+                    <div>
+                      <button className="btn small" onClick={handleBackToMenu}>
+                        ← Zpět na výběr
+                      </button>
+                    </div>
+                  </div>
 
-              {subject === "ČEŠTINA" && <div className="placeholder">Sekce ČEŠTINA ještě není hotová — brzy přibude obsah.</div>}
-            </>
-          )}
-        </section>
+                  {subject === "MATEMATIKA" && activity === "SČÍTÁNÍ" && (
+                    <AdditionGame
+                      currentUser={currentUser}
+                      userScore={currentScore}
+                      onScoreDelta={handleScoreDelta}
+                    />
+                  )}
+
+                  {subject === "MATEMATIKA" && !activity && (
+                    <div className="placeholder">Vyber aktivitu v rámci MATEMATIKA (např. Sčítání).</div>
+                  )}
+
+                  {subject === "ČEŠTINA" && <div className="placeholder">Sekce ČEŠTINA ještě není hotová — brzy přibude obsah.</div>}
+                </>
+              )}
+            </section>
+          </div>
+        )}
       </main>
 
       <footer className="site-footer">

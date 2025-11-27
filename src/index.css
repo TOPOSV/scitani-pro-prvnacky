@@ -34,52 +34,23 @@ h1{font-size:2.2rem;margin:6px 0}
 .title-wrap h1{margin:0;font-size:1.5rem}
 .title-wrap .subtitle{margin:0;font-size:0.9rem;color:#555}
 
-/* Header login compact */
-.header-login-wrap{flex:0 0 auto; display:flex; align-items:center}
-
-/* compact header login styles */
-.header-login{
-  display:flex;
-  gap:8px;
-  align-items:center;
-  background: linear-gradient(180deg,#fff,#fbfbfb);
-  padding:8px;
-  border-radius:10px;
-  box-shadow:0 6px 12px rgba(0,0,0,0.04);
+/* header links (compact) */
+.header-links{display:flex;gap:8px;align-items:center}
+.header-link{
+  background:transparent;border:0;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--text);
+  font-weight:700;
 }
+.header-link:hover{background:rgba(0,0,0,0.04)}
 
-/* inputs in header are small */
-.hdr-input{
-  height:34px;
-  padding:6px 8px;
-  border-radius:8px;
-  border:1px solid #e6e6e6;
-  font-size:0.95rem;
-  min-width:80px;
-}
+/* Page shell for full-page views */
+.page-shell{max-width:980px;margin:0 auto;padding:8px}
+.page-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.page-content{background:linear-gradient(180deg,#fff,#fafafa);padding:16px;border-radius:10px;box-shadow:0 6px 14px rgba(0,0,0,0.04)}
 
-/* tiny buttons for header */
-.btn.tiny{
-  padding:6px 8px;
-  font-size:0.85rem;
-  border-radius:8px;
-}
-
-/* alternate tiny button */
-.btn.tiny.alt{
-  background:var(--accent-2);
-}
-
-/* small helper messages in header */
-.hdr-msg{font-size:0.8rem;color:#b00020;margin-left:6px}
-
-/* header status */
-.hdr-status{display:flex;gap:8px;align-items:center}
-.hdr-strong{font-weight:700;color:var(--text-dark)}
-
-/* Hide full login in aside when header login is used */
+/* Hide full login in aside (we moved login to its own page) */
 aside .login{display:none}
 
+/* --- rest of styles (problem card, terms, buttons etc.) --- */
 /* Problem card - inline terms row */
 .problem-card{
   position:relative;
@@ -231,7 +202,8 @@ aside .login{display:none}
 .controls{display:flex;gap:8px}
 
 /* Login / leaderboard / menu styles */
-.login { max-width:420px;margin:0 0 16px;padding:12px;background:linear-gradient(180deg,#fff,#fbfbfb);border-radius:10px;box-shadow:0 6px 14px rgba(0,0,0,0.06);text-align:center; }
+.login { max-width:720px;margin:0 auto 16px;padding:12px;background:linear-gradient(180deg,#fff,#fbfbfb);border-radius:10px;box-shadow:0 6px 14px rgba(0,0,0,0.06);text-align:center; }
+.login-fullpage h3{margin-top:0}
 .login-form{display:flex;gap:8px;justify-content:center;align-items:center}
 .login-form input{padding:8px 10px;border-radius:8px;border:1px solid #e6e6e6;min-width:160px}
 .error{color:#b00020;margin-top:8px}
@@ -250,7 +222,7 @@ aside .login{display:none}
 .sub-btn{display:inline-block;margin-top:8px;padding:10px 14px;border-radius:10px;border:0;background:var(--accent-2);color:#fff;font-weight:800;cursor:pointer;}
 
 /* Leaderboard */
-.leaderboard{max-width:320px;margin:18px 0;padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fafafa);box-shadow:0 6px 14px rgba(0,0,0,0.04)}
+.leaderboard{max-width:720px;margin:18px 0;padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fafafa);box-shadow:0 6px 14px rgba(0,0,0,0.04)}
 .board-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .board-list li{display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:8px;background:linear-gradient(180deg,#fff,#fbfbfb)}
 .board-list li.me{outline:3px solid rgba(46,196,182,0.12);background:linear-gradient(180deg,#eafff6,#f6fffb)}
