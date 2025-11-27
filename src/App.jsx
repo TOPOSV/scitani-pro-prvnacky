@@ -106,8 +106,9 @@ export default function App() {
         )}
       </main>
 
-      <footer>
+      <footer className="site-footer">
         <small>Navrženo pro školní procvičování • Lokální žebříček (localStorage)</small>
+        <div className="credit">Federico Costa 2025</div>
       </footer>
     </div>
   )
