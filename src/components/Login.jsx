@@ -9,6 +9,7 @@ export default function Login({
   onTeamLogout,
   onStudentLogin,
   onStudentLogout,
+  inHeader = false, // when true render compact header version
 }) {
   // team form
   const [teamName, setTeamName] = useState("")
@@ -51,6 +52,63 @@ export default function Login({
     }
   }
 
+  // Render compact header login if inHeader true
+  if (inHeader) {
+    return (
+      <div className="header-login">
+        {!currentTeam ? (
+          <>
+            <form onSubmit={tryTeamLogin} className="header-team-form" aria-label="Team login form">
+              <input
+                className="hdr-input"
+                placeholder="Tým"
+                value={teamName}
+                onChange={(e) => setTeamName(e.target.value)}
+                aria-label="Název týmu"
+              />
+              <input
+                className="hdr-input"
+                placeholder="Heslo"
+                type="password"
+                value={teamPass}
+                onChange={(e) => setTeamPass(e.target.value)}
+                aria-label="Heslo týmu"
+              />
+              <button className="btn tiny" onClick={tryTeamLogin} type="submit">Přihlásit tým</button>
+              <button className="btn tiny alt" onClick={tryCreateTeam} type="button">Vytvořit</button>
+            </form>
+            {teamMsg && <div className="hdr-msg">{teamMsg}</div>}
+          </>
+        ) : (
+          <div className="hdr-status">
+            <span className="hdr-strong">Tým: {currentTeam}</span>
+            <button className="btn tiny" onClick={onTeamLogout}>Odhlásit tým</button>
+          </div>
+        )}
+
+        {/* student part */}
+        {!currentUser && currentTeam ? (
+          <form onSubmit={tryStudentLogin} className="header-student-form" aria-label="Student login form">
+            <input
+              className="hdr-input"
+              placeholder="Jméno"
+              value={studentName}
+              onChange={(e) => setStudentName(e.target.value)}
+              aria-label="Jméno žáka"
+            />
+            <button className="btn tiny" type="submit">OK</button>
+          </form>
+        ) : currentUser ? (
+          <div className="hdr-status">
+            <span className="hdr-strong">Žák: {currentUser}</span>
+            <button className="btn tiny" onClick={onStudentLogout}>Odhlásit</button>
+          </div>
+        ) : null}
+      </div>
+    )
+  }
+
+  // default (non-header) full login component (kept for potential reuse)
   return (
     <div className="login">
       <h3>Tým (třída)</h3>
@@ -78,7 +136,6 @@ export default function Login({
           </form>
           {teamMsg && <div className="error" style={{ marginTop: 8 }}>{teamMsg}</div>}
 
-          {/* show quick list of existing teams for convenience */}
           {Object.keys(teams).length > 0 && (
             <div style={{ marginTop: 10 }}>
               <div style={{ fontSize: 12, color: "#666" }}>Dostupné týmy:</div>

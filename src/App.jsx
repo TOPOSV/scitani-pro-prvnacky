@@ -97,7 +97,6 @@ export default function App() {
       if (!copy[currentTeam]) copy[currentTeam] = { password: "", members: {} }
       if (!(currentUser in copy[currentTeam].members)) copy[currentTeam].members[currentUser] = 0
       copy[currentTeam].members[currentUser] = copy[currentTeam].members[currentUser] + delta
-      // don't allow negative scores below 0 (optional)
       if (copy[currentTeam].members[currentUser] < 0) copy[currentTeam].members[currentUser] = 0
       return copy
     })
@@ -141,13 +140,14 @@ export default function App() {
 
   return (
     <div className="app">
-      <header>
-        <h1>🧮 Sčítání pro prvňáčky</h1>
-        <p className="subtitle">Vyber předmět, přihlas se do týmu a přihlaš žáka.</p>
-      </header>
+      <header className="site-header">
+        <div className="title-wrap">
+          <h1>🧮 Sčítání pro prvňáčky</h1>
+          <p className="subtitle">Vyber předmět, přihlas se do týmu a přihlaš žáka.</p>
+        </div>
 
-      <main className="main-grid">
-        <aside>
+        {/* compact login moved into header */}
+        <div className="header-login-wrap">
           <Login
             teams={teams}
             currentTeam={currentTeam}
@@ -157,9 +157,14 @@ export default function App() {
             onTeamLogout={handleTeamLogout}
             onStudentLogin={handleStudentLogin}
             onStudentLogout={handleStudentLogout}
+            inHeader
           />
+        </div>
+      </header>
 
-          <div style={{ marginTop: 12 }}>
+      <main className="main-grid">
+        <aside>
+          <div style={{ marginTop: 6 }}>
             <div className="welcome-compact">
               Tým: <strong>{currentTeam || "—"}</strong>
             </div>
