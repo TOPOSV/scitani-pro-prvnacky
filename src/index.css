@@ -1,3 +1,4 @@
+```css
 :root{
   --bg: #fffdf6;
   --card: #fff;
@@ -6,6 +7,7 @@
   --good: #9be7b9;
   --bad: #ff9aa2;
   --text: #1b1b1b;
+  --text-dark: #0f1720;    /* darker for answer readability */
 
   /* playful pastel palette */
   --pastel-pink: #ffd6e0;
@@ -16,6 +18,10 @@
 
   --num-grad-1: #ffd9a8;
   --num-grad-2: #ff9fb3;
+
+  /* block height variable to keep terms and answer same size */
+  --term-block-height: 140px;
+  --term-font-size: 3.6rem;
 
   font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
@@ -42,46 +48,22 @@ aside{}
   transition: transform 220ms ease, box-shadow 220ms ease;
 }
 
-/* confetti-ish pseudo decorations for correct answer (subtle) */
-.problem-card.animate-correct::before,
-.problem-card.animate-correct::after{
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  width: 12px; height: 12px; border-radius: 50%;
-  opacity: 0.95;
-  transform: translateY(-10px) scale(0);
-  animation: popConfetti 700ms ease-out forwards;
-}
-.problem-card.animate-correct::before{
-  left: 18%; top: 10%;
-  background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-yellow));
-  animation-delay: 80ms;
-}
-.problem-card.animate-correct::after{
-  right: 18%; top: 6%;
-  background: linear-gradient(135deg, var(--pastel-mint), var(--pastel-lavender));
-  animation-delay: 120ms;
-}
-
-@keyframes popConfetti {
-  0% { transform: translateY(10px) scale(0); opacity: 0; }
-  40% { transform: translateY(-6px) scale(1.25); opacity: 1; }
-  100% { transform: translateY(-16px) scale(1); opacity: 0; }
-}
-
-/* Inline layout for the math expression */
-.term-inline{display:flex;align-items:center;gap:12px}
+/* Inline layout: stretch children so term and answer match heights */
+.term-inline{display:flex;align-items:stretch;gap:12px;width:100%;justify-content:center}
 
 /* Larger term styles (numbers) */
 .large-term{
+  display:flex;
+  align-items:center;
+  justify-content:center;
   font-family: "Fredoka", "Segoe UI", Roboto, sans-serif;
-  font-size:3.6rem;
+  font-size:var(--term-font-size);
   font-weight:900;
   color: #ffffff;
   padding:12px 26px;
   border-radius:16px;
-  min-width:140px;         /* increase to match answer box */
+  min-width:140px;
+  min-height:var(--term-block-height);
   text-align:center;
   background: linear-gradient(90deg, var(--num-grad-1), var(--num-grad-2));
   box-shadow: 0 12px 26px rgba(255,107,107,0.10), inset 0 -6px 12px rgba(0,0,0,0.04);
@@ -90,19 +72,27 @@ aside{}
 
 /* Operators bigger but less heavy */
 .large-op{
+  display:flex;
+  align-items:center;
+  justify-content:center;
   font-size:2.2rem;color:#8fcfc0;font-weight:900;
   margin:0 6px;
+  min-width:48px;
 }
 
-/* Answer box larger and more informative - MATCH size of terms and darker text for readability */
+/* Answer box larger and same size as terms; darker text color for readability */
 .large-answer{
+  display:flex;
+  align-items:center;
+  justify-content:center;
   font-family: "Fredoka", "Segoe UI", Roboto, sans-serif;
-  font-size:3.6rem;        /* match large-term font-size */
+  font-size:var(--term-font-size);
   font-weight:900;
-  color: var(--text);      /* dark text for readability */
-  padding:12px 26px;       /* match large-term padding */
+  color: var(--text-dark);        /* darker text for readability */
+  padding:12px 26px;
   border-radius:16px;
-  min-width:140px;         /* same width as terms */
+  min-width:140px;
+  min-height:var(--term-block-height);
   text-align:center;
   background: linear-gradient(90deg, var(--pastel-mint), var(--pastel-blue));
   box-shadow:0 12px 22px rgba(46,196,182,0.06), inset 0 -6px 10px rgba(0,0,0,0.02);
@@ -236,19 +226,22 @@ aside{}
 
 /* Responsive tweaks for smaller screens */
 @media (max-width:880px){
+  :root{ --term-block-height: 96px; --term-font-size:2.6rem; }
   .main-grid{grid-template-columns:1fr}
   aside{order:2}
   section{order:1}
   .leaderboard{max-width:100%}
-  .large-term{font-size:2.6rem; padding:8px 14px; min-width:76px}
+  .large-term{font-size:var(--term-font-size); padding:8px 14px; min-width:76px}
   .num-btn.large{height:72px; font-size:1.6rem}
   .options-large{grid-template-columns: repeat(auto-fit, minmax(64px, 1fr))}
 }
 
 /* Tablet / larger screens: make buttons even bigger */
 @media (min-width:900px){
+  :root{ --term-block-height: 180px; --term-font-size:4.0rem; }
   .num-btn.large{height:110px; font-size:2.4rem; border-radius:18px}
   .options-large{grid-template-columns: repeat(auto-fit, minmax(110px, 1fr))}
-  .large-term{font-size:4.0rem; padding:16px 34px; min-width:140px}
-  .large-answer{font-size:2.6rem; padding:12px 22px}
+  .large-term{font-size:var(--term-font-size); padding:16px 34px; min-width:140px}
+  .large-answer{font-size:calc(var(--term-font-size)); padding:16px 34px}
 }
+```
