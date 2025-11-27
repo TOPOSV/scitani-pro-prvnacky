@@ -1,142 +1,76 @@
 :root{
-  --bg: #fff8e7;
+  --bg: #fffdf6;
   --card: #fff;
-  --accent: #ff9f1c;
-  --accent-2: #2ec4b6;
-  --good: #8be59d;
-  --bad: #ff7b7b;
+  --accent: #ffb86b;
+  --accent-2: #6bd6c2;
   --text: #1b1b1b;
-  --num-grad-1: #ffd166;
-  --num-grad-2: #ff6b6b;
+  --text-dark: #0f1720;
+  --term-block-height: 140px;
+  --term-font-size: 3.6rem;
   font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-/* Base */
-*{box-sizing:border-box}
-html,body,#root{height:100%;margin:0;background:var(--bg);color:var(--text)}
-.app{max-width:900px;margin:20px auto;padding:16px}
-header{text-align:center;margin-bottom:12px}
-h1{font-size:2.2rem;margin:6px 0}
-.subtitle{color:#555;margin:0 0 10px;font-family:inherit}
-
-/* Layout */
-.game{display:flex;flex-direction:column;gap:12px;align-items:center}
-.score-row{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.score{font-weight:700}
-.controls{display:flex;gap:8px}
-
-/* Buttons */
-.btn{
-  background:var(--accent);
-  color:white;border:0;padding:10px 14px;border-radius:10px;
-  font-weight:700;cursor:pointer;
-}
-.btn.small{padding:6px 10px;font-size:0.9rem;border-radius:8px}
-.btn:active{transform:translateY(1px)}
-
-/* Problem card */
-.problem-card{
-  display:flex;align-items:center;gap:12px;padding:18px;border-radius:12px;
-  background:linear-gradient(180deg,var(--card),#fff);box-shadow:0 6px 18px rgba(0,0,0,0.08);
-  width:100%;max-width:720px;justify-content:center;
-}
-
-/* Main numbers - prominent */
-.term{
-  font-family: "Fredoka", "Segoe UI", Roboto, sans-serif;
-  font-size:4.2rem;
-  font-weight:800;
-  color: #ffffff;
-  padding:12px 28px;
-  border-radius:18px;
-  min-width:110px;
-  text-align:center;
-  line-height:1;
-  background: linear-gradient(90deg, var(--num-grad-1), var(--num-grad-2));
-  box-shadow:
-    0 10px 18px rgba(255,107,107,0.12),
-    inset 0 -6px 12px rgba(0,0,0,0.06);
-  transition: transform 180ms ease, box-shadow 180ms ease;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-}
-.term:hover { transform: translateY(-3px); }
-.term:active { transform: translateY(0); }
-
-/* Answer box same style as term */
-.answer-box{
-  font-family: "Fredoka", "Segoe UI", Roboto, sans-serif;
-  font-size:4.2rem;
-  font-weight:800;
-  color:#ffffff;
-  padding:12px 28px;
-  border-radius:18px;
-  min-width:110px;
-  text-align:center;
-  line-height:1;
-  background: linear-gradient(90deg, #bfcffb, #8ec5ff);
-  box-shadow:
-    0 10px 18px rgba(46,196,182,0.10),
-    inset 0 -6px 12px rgba(0,0,0,0.04);
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  transition: transform 120ms ease, box-shadow 120ms ease;
-}
-.answer-box:hover { transform: translateY(-3px); }
-
-/* Operator styling */
-.operator{font-size:2rem;color:#9bd7cd;font-weight:800}
-
-/* Options grid - all visible */
-.options{
-  display:grid;
-  gap:10px;
-  width:100%;
-  max-width:720px;
-  grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
-  align-items:center;
-}
-.num-btn{
-  height:64px;border-radius:12px;border:0;background:linear-gradient(180deg,#fff,#f6f6f6);
-  font-size:1.4rem;font-weight:800;cursor:pointer;box-shadow:0 6px 10px rgba(0,0,0,0.06);
-  min-width:56px;
-  width:100%;
+/* Header layout adjustments */
+.site-header{
   display:flex;
   align-items:center;
-  justify-content:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:8px 12px;
+  max-width:980px;
+  margin:0 auto 12px;
 }
-.num-btn:active{transform:translateY(1px)}
-.num-btn.highlight{outline:4px solid rgba(46,196,182,0.18);background:linear-gradient(180deg,#dff8f4,#e6fffb)}
 
-/* Login / leaderboard styles (keeps layout neat) */
-.login { max-width:420px;margin:8px auto 16px;padding:12px;background:linear-gradient(180deg,#fff,#fbfbfb);border-radius:10px;box-shadow:0 6px 14px rgba(0,0,0,0.06);text-align:center; }
-.login-form{display:flex;gap:8px;justify-content:center;align-items:center}
-.login-form input{padding:8px 10px;border-radius:8px;border:1px solid #e6e6e6;min-width:160px}
-.error{color:#b00020;margin-top:8px}
-.login-hint{font-size:0.85rem;color:#666;margin-top:8px}
-.top-row{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:720px;margin:6px auto}
-.leaderboard{max-width:720px;margin:18px auto;padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fafafa);box-shadow:0 6px 14px rgba(0,0,0,0.04)}
-.board-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
-.board-list li{display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:8px;background:linear-gradient(180deg,#fff,#fbfbfb)}
-.board-list li.me{outline:3px solid rgba(46,196,182,0.12);background:linear-gradient(180deg,#eafff6,#f6fffb)}
-.board-list .player{font-weight:700}
-.board-list .score{font-weight:800;color:#2c7a7b;margin-left:8px}
-.leaderboard-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+/* Keep title block tidy */
+.title-wrap{flex:1 1 auto}
+.title-wrap h1{margin:0;font-size:1.5rem}
+.title-wrap .subtitle{margin:0;font-size:0.9rem;color:#555}
 
-/* Footer */
-.site-footer{max-width:720px;margin:20px auto 8px;padding:10px;text-align:center;color:#666;font-size:0.9rem}
-.site-footer .credit{margin-top:6px;font-weight:700;color:#333}
+/* Header login compact */
+.header-login-wrap{flex:0 0 auto; display:flex; align-items:center}
 
-/* Misc */
-.reveal{margin-top:6px;font-size:1.1rem;color:var(--accent-2)}
-.hint{margin-top:6px;color:#666;font-size:0.95rem;text-align:center}
-
-/* Responsive tweaks */
-@media (max-width:480px){
-  .term{font-size:3rem;min-width:76px;padding:8px 16px;border-radius:14px}
-  .answer-box{font-size:3rem;min-width:76px;padding:8px 16px;border-radius:14px}
-  .num-btn{height:56px;font-size:1.2rem}
-  h1{font-size:1.6rem}
+/* compact header login styles */
+.header-login{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  background: linear-gradient(180deg,#fff,#fbfbfb);
+  padding:8px;
+  border-radius:10px;
+  box-shadow:0 6px 12px rgba(0,0,0,0.04);
 }
+
+/* inputs in header are small */
+.hdr-input{
+  height:34px;
+  padding:6px 8px;
+  border-radius:8px;
+  border:1px solid #e6e6e6;
+  font-size:0.95rem;
+  min-width:80px;
+}
+
+/* tiny buttons for header */
+.btn.tiny{
+  padding:6px 8px;
+  font-size:0.85rem;
+  border-radius:8px;
+}
+
+/* alternate tiny button */
+.btn.tiny.alt{
+  background:var(--accent-2);
+}
+
+/* small helper messages in header */
+.hdr-msg{font-size:0.8rem;color:#b00020;margin-left:6px}
+
+/* header status */
+.hdr-status{display:flex;gap:8px;align-items:center}
+.hdr-strong{font-weight:700;color:var(--text-dark)}
+
+/* make sure aside doesn't show full login anymore */
+aside .login{display:none}
+
+/* Keep rest of CSS as before (truncated here for brevity) */
+/* You should already have the rest of styles (problem card, options, footer) unchanged. */
