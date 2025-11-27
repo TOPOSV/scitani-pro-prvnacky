@@ -1,0 +1,62 @@
+﻿:root{
+  --bg: #fff8e7;
+  --card: #fff;
+  --accent: #ff9f1c;
+  --accent-2: #2ec4b6;
+  --good: #8be59d;
+  --bad: #ff7b7b;
+  --text: #1b1b1b;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%;margin:0;background:var(--bg);color:var(--text)}
+.app{max-width:900px;margin:20px auto;padding:16px}
+header{text-align:center;margin-bottom:12px}
+h1{font-size:2.2rem;margin:6px 0}
+.subtitle{color:#555;margin:0 0 10px}
+
+.game{display:flex;flex-direction:column;gap:12px;align-items:center}
+
+.score-row{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.score{font-weight:700}
+.controls{display:flex;gap:8px}
+
+.btn{
+  background:var(--accent);
+  color:white;border:0;padding:10px 14px;border-radius:10px;
+  font-weight:700;cursor:pointer;
+}
+.btn.small{padding:6px 10px;font-size:0.9rem;border-radius:8px}
+.btn:active{transform:translateY(1px)}
+
+.problem-card{
+  display:flex;align-items:center;gap:12px;padding:18px;border-radius:12px;
+  background:linear-gradient(180deg,var(--card),#fff);box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  width:100%;max-width:720px;justify-content:center;
+}
+.term{
+  font-size:3.4rem;font-weight:800;background:linear-gradient(90deg,#fff,#f9f9f9);padding:8px 20px;border-radius:12px;
+  min-width:96px;text-align:center
+}
+.operator{font-size:2rem;color:var(--accent-2);font-weight:800}
+.answer-box{font-size:2rem;padding:8px 12px;border-radius:10px;background:#f2f2f2;min-width:72px;text-align:center}
+
+.options{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%;max-width:720px
+}
+.num-btn{
+  width:64px;height:64px;border-radius:12px;border:0;background:linear-gradient(180deg,#fff,#f6f6f6);
+  font-size:1.4rem;font-weight:800;cursor:pointer;box-shadow:0 6px 10px rgba(0,0,0,0.06)
+}
+.num-btn:active{transform:translateY(1px)}
+.num-btn.highlight{outline:4px solid rgba(46,196,182,0.18);background:linear-gradient(180deg,#dff8f4,#e6fffb)}
+
+.reveal{margin-top:6px;font-size:1.1rem;color:var(--accent-2)}
+.hint{margin-top:6px;color:#666;font-size:0.95rem;text-align:center}
+
+@media (max-width:480px){
+  .term{font-size:2.4rem;min-width:68px;padding:6px 12px}
+  .num-btn{width:56px;height:56px}
+  h1{font-size:1.6rem}
+}

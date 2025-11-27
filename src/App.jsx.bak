@@ -1,0 +1,21 @@
+﻿import React from "react"
+import AdditionGame from "./components/AdditionGame"
+
+export default function App() {
+  return (
+    <div className="app">
+      <header>
+        <h1>đź§® SÄŤĂ­tĂˇnĂ­ pro prvĹĂˇÄŤky</h1>
+        <p className="subtitle">Vyber sprĂˇvnou odpovÄ›ÄŹ â€” jednoduchĂ© a zĂˇbavnĂ©.</p>
+      </header>
+
+      <main>
+        <AdditionGame />
+      </main>
+
+      <footer>
+        <small>NavrĹľeno pro ĹˇkolnĂ­ procviÄŤovĂˇnĂ­ â€˘ JednoduchĂ© UI pro dÄ›ti</small>
+      </footer>
+    </div>
+  )
+}

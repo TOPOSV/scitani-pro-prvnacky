@@ -1,0 +1,23 @@
+﻿# SÄŤĂ­tĂˇnĂ­ pro prvĹĂˇÄŤky
+
+JednoduchĂˇ React aplikace vytvoĹ™enĂˇ pomocĂ­ Vite pro procviÄŤovĂˇnĂ­ sÄŤĂ­tĂˇnĂ­ (do 10). Aplikace je urÄŤena pro prvĹĂˇÄŤky â€” velkĂˇ tlaÄŤĂ­tka, jasnĂˇ zpÄ›tnĂˇ vazba.
+
+## Instalace a spuĹˇtÄ›nĂ­
+
+1. OtevĹ™i PowerShell a pĹ™ejdi do sloĹľky projektu:
+   cd scitani-pro-prvnacky
+
+2. Nainstaluj zĂˇvislosti:
+   npm install
+
+3. SpusĹĄ vĂ˝vojovĂ˝ server:
+   npm run dev
+
+4. OtevĹ™i v prohlĂ­ĹľeÄŤi adresu, kterou vypĂ­Ĺˇe Vite (napĹ™. http://localhost:5173).
+
+## Co aplikace umĂ­
+- NĂˇhodnĂ© pĹ™Ă­klady sÄŤĂ­tĂˇnĂ­ (do 10).
+- VelkĂˇ ÄŤĂ­sla jako tlaÄŤĂ­tka pro vĂ˝bÄ›r odpovÄ›di.
+- OkamĹľitĂˇ zpÄ›tnĂˇ vazba (âś… / âťŚ).
+- SkĂłre: poÄŤet sprĂˇvnĂ˝ch odpovÄ›dĂ­ / poÄŤet pokusĹŻ.
+- TlaÄŤĂ­tka "NovĂ˝ pĹ™Ă­klad" a "UkĂˇzat odpovÄ›ÄŹ".
