@@ -56,7 +56,7 @@ export default function AdditionGame({ currentUser, userScore = 0, onScoreDelta 
 
   return (
     <section className="game">
-      <div className="score-row">
+      <div className="score-row spaced-score">
         <div className="score">Skóre ({currentUser || "—"}): {userScore} / Pokusy: {tries}</div>
         <div className="controls">
           <button className="btn small" onClick={nextProblem}>Nový příklad</button>

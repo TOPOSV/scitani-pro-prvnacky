@@ -100,15 +100,7 @@ export default function App() {
             <div className="welcome-compact">
               Přihlášen: <strong>{currentUser || "—"}</strong>
             </div>
-            <div style={{ marginTop: 8 }}>
-              <button
-                className="btn small"
-                onClick={() => (currentUser ? handleLogout() : null)}
-                disabled={!currentUser}
-              >
-                Odhlásit
-              </button>
-            </div>
+            {/* Removed duplicate logout button here (kept login + presence only) */}
           </div>
 
           <Leaderboard

@@ -81,7 +81,7 @@ aside{}
   color: #ffffff;
   padding:12px 26px;
   border-radius:16px;
-  min-width:100px;
+  min-width:140px;         /* increase to match answer box */
   text-align:center;
   background: linear-gradient(90deg, var(--num-grad-1), var(--num-grad-2));
   box-shadow: 0 12px 26px rgba(255,107,107,0.10), inset 0 -6px 12px rgba(0,0,0,0.04);
@@ -94,15 +94,15 @@ aside{}
   margin:0 6px;
 }
 
-/* Answer box larger and more informative */
+/* Answer box larger and more informative - MATCH size of terms and darker text for readability */
 .large-answer{
   font-family: "Fredoka", "Segoe UI", Roboto, sans-serif;
-  font-size:2.2rem;
+  font-size:3.6rem;        /* match large-term font-size */
   font-weight:900;
-  color:#ffffff;
-  padding:10px 18px;
-  border-radius:14px;
-  min-width:110px;
+  color: var(--text);      /* dark text for readability */
+  padding:12px 26px;       /* match large-term padding */
+  border-radius:16px;
+  min-width:140px;         /* same width as terms */
   text-align:center;
   background: linear-gradient(90deg, var(--pastel-mint), var(--pastel-blue));
   box-shadow:0 12px 22px rgba(46,196,182,0.06), inset 0 -6px 10px rgba(0,0,0,0.02);
@@ -138,20 +138,23 @@ aside{}
   100% { transform: translateX(0); }
 }
 
+/* Give more spacing between score controls and the problem */
+.score-row.spaced-score { margin-bottom: 20px; }
+
 /* Options grid - bigger buttons */
 .options-large{
   display:grid;
-  gap:12px;
+  gap:14px;
   width:100%;
   max-width:820px;
   grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
-  margin-top:14px;
+  margin-top:18px;
 }
 
 /* Big number buttons - playful pastel look */
 .num-btn.large{
-  height:92px;
-  border-radius:16px;
+  height:96px;
+  border-radius:18px;
   border:0;
   background: linear-gradient(180deg,var(--pastel-blue),#ffffff);
   font-size:2.0rem;
@@ -237,7 +240,7 @@ aside{}
   aside{order:2}
   section{order:1}
   .leaderboard{max-width:100%}
-  .large-term{font-size:2.6rem; min-width:76px; padding:8px 14px}
+  .large-term{font-size:2.6rem; padding:8px 14px; min-width:76px}
   .num-btn.large{height:72px; font-size:1.6rem}
   .options-large{grid-template-columns: repeat(auto-fit, minmax(64px, 1fr))}
 }
