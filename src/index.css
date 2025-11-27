@@ -14,34 +14,32 @@
 /* Base */
 *{box-sizing:border-box}
 html,body,#root{height:100%;margin:0;background:var(--bg);color:var(--text)}
-.app{max-width:900px;margin:20px auto;padding:16px}
+.app{max-width:980px;margin:20px auto;padding:16px}
 header{text-align:center;margin-bottom:12px}
 h1{font-size:2.2rem;margin:6px 0}
 .subtitle{color:#555;margin:0 0 10px;font-family:inherit}
 
-/* Layout */
-.game{display:flex;flex-direction:column;gap:12px;align-items:center}
-.score-row{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.score{font-weight:700}
-.controls{display:flex;gap:8px}
+/* Layout: sidebar + content */
+.main-grid{display:grid;grid-template-columns:320px 1fr;gap:16px;align-items:start}
+aside{}
 
-/* Buttons */
-.btn{
-  background:var(--accent);
-  color:white;border:0;padding:10px 14px;border-radius:10px;
-  font-weight:700;cursor:pointer;
+/* Menu */
+.main-menu{background:linear-gradient(180deg,#fff,#fbfbfb);padding:16px;border-radius:10px;box-shadow:0 6px 14px rgba(0,0,0,0.04)}
+.menu-row{display:flex;gap:8px;flex-wrap:wrap}
+.menu-btn{
+  flex:1 1 auto;padding:14px;border-radius:10px;border:0;background:linear-gradient(180deg,var(--num-grad-1),var(--num-grad-2));
+  color:white;font-weight:800;font-size:1rem;cursor:pointer;
+  box-shadow:0 8px 18px rgba(0,0,0,0.08);
 }
-.btn.small{padding:6px 10px;font-size:0.9rem;border-radius:8px}
-.btn:active{transform:translateY(1px)}
-
-/* Problem card */
-.problem-card{
-  display:flex;align-items:center;gap:12px;padding:18px;border-radius:12px;
-  background:linear-gradient(180deg,var(--card),#fff);box-shadow:0 6px 18px rgba(0,0,0,0.08);
-  width:100%;max-width:720px;justify-content:center;
+.menu-btn:hover{transform:translateY(-2px)}
+.submenu{margin-top:12px;padding-top:10px;border-top:1px dashed #eee}
+.sub-btn{
+  display:inline-block;margin-top:8px;padding:10px 14px;border-radius:10px;border:0;background:var(--accent-2);color:#fff;font-weight:800;cursor:pointer;
 }
+.placeholder{padding:18px;border-radius:10px;background:linear-gradient(180deg,#fff,#fafafa);box-shadow:0 6px 12px rgba(0,0,0,0.04)}
+.placeholder-small{padding:8px;border-radius:8px;background:#fff;margin-top:8px;color:#666}
 
-/* Main numbers - prominent */
+/* Existing styles (terms, answer-box, etc.) kept from previous file */
 .term{
   font-family: "Fredoka", "Segoe UI", Roboto, sans-serif;
   font-size:4.2rem;
@@ -61,10 +59,6 @@ h1{font-size:2.2rem;margin:6px 0}
   align-items:center;
   justify-content:center;
 }
-.term:hover { transform: translateY(-3px); }
-.term:active { transform: translateY(0); }
-
-/* Answer box same style as term */
 .answer-box{
   font-family: "Fredoka", "Segoe UI", Roboto, sans-serif;
   font-size:4.2rem;
@@ -82,42 +76,20 @@ h1{font-size:2.2rem;margin:6px 0}
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  transition: transform 120ms ease, box-shadow 120ms ease;
 }
-.answer-box:hover { transform: translateY(-3px); }
-
-/* Operator styling */
 .operator{font-size:2rem;color:#9bd7cd;font-weight:800}
-
-/* Options grid - all visible */
-.options{
-  display:grid;
-  gap:10px;
-  width:100%;
-  max-width:720px;
-  grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
-  align-items:center;
-}
-.num-btn{
-  height:64px;border-radius:12px;border:0;background:linear-gradient(180deg,#fff,#f6f6f6);
-  font-size:1.4rem;font-weight:800;cursor:pointer;box-shadow:0 6px 10px rgba(0,0,0,0.06);
-  min-width:56px;
-  width:100%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-.num-btn:active{transform:translateY(1px)}
+.options{display:grid;gap:10px;width:100%;max-width:720px;grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));align-items:center}
+.num-btn{height:64px;border-radius:12px;border:0;background:linear-gradient(180deg,#fff,#f6f6f6);font-size:1.4rem;font-weight:800;cursor:pointer;box-shadow:0 6px 10px rgba(0,0,0,0.06);min-width:56px;width:100%;display:flex;align-items:center;justify-content:center}
 .num-btn.highlight{outline:4px solid rgba(46,196,182,0.18);background:linear-gradient(180deg,#dff8f4,#e6fffb)}
 
-/* Login / leaderboard styles (keeps layout neat) */
-.login { max-width:420px;margin:8px auto 16px;padding:12px;background:linear-gradient(180deg,#fff,#fbfbfb);border-radius:10px;box-shadow:0 6px 14px rgba(0,0,0,0.06);text-align:center; }
+/* Login / leaderboard */
+.login { max-width:420px;margin:0 0 16px;padding:12px;background:linear-gradient(180deg,#fff,#fbfbfb);border-radius:10px;box-shadow:0 6px 14px rgba(0,0,0,0.06);text-align:center; }
 .login-form{display:flex;gap:8px;justify-content:center;align-items:center}
 .login-form input{padding:8px 10px;border-radius:8px;border:1px solid #e6e6e6;min-width:160px}
 .error{color:#b00020;margin-top:8px}
 .login-hint{font-size:0.85rem;color:#666;margin-top:8px}
 .top-row{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:720px;margin:6px auto}
-.leaderboard{max-width:720px;margin:18px auto;padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fafafa);box-shadow:0 6px 14px rgba(0,0,0,0.04)}
+.leaderboard{max-width:320px;margin:18px 0;padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fafafa);box-shadow:0 6px 14px rgba(0,0,0,0.04)}
 .board-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .board-list li{display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:8px;background:linear-gradient(180deg,#fff,#fbfbfb)}
 .board-list li.me{outline:3px solid rgba(46,196,182,0.12);background:linear-gradient(180deg,#eafff6,#f6fffb)}
@@ -125,18 +97,13 @@ h1{font-size:2.2rem;margin:6px 0}
 .board-list .score{font-weight:800;color:#2c7a7b;margin-left:8px}
 .leaderboard-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
 
-/* Footer */
 .site-footer{max-width:720px;margin:20px auto 8px;padding:10px;text-align:center;color:#666;font-size:0.9rem}
 .site-footer .credit{margin-top:6px;font-weight:700;color:#333}
 
-/* Misc */
-.reveal{margin-top:6px;font-size:1.1rem;color:var(--accent-2)}
-.hint{margin-top:6px;color:#666;font-size:0.95rem;text-align:center}
-
-/* Responsive tweaks */
-@media (max-width:480px){
-  .term{font-size:3rem;min-width:76px;padding:8px 16px;border-radius:14px}
-  .answer-box{font-size:3rem;min-width:76px;padding:8px 16px;border-radius:14px}
-  .num-btn{height:56px;font-size:1.2rem}
-  h1{font-size:1.6rem}
+/* Responsive */
+@media (max-width:880px){
+  .main-grid{grid-template-columns:1fr}
+  aside{order:2}
+  section{order:1}
+  .leaderboard{max-width:100%}
 }
